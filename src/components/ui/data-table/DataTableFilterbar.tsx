@@ -5,18 +5,21 @@ import { Searchbar } from "@/components/Searchbar"
 import { conditions, regions, statuses } from "@/data/data"
 import { formatters } from "@/lib/utils"
 import { RiDownloadLine } from "@remixicon/react"
-import { Table } from "@tanstack/react-table"
+import { ReactTable, RowData } from "@tanstack/react-table"
 import { useState } from "react"
 import { useDebouncedCallback } from "use-debounce"
 import { DataTableFilter } from "./DataTableFilter"
 import { ViewOptions } from "./DataTableViewOptions"
+import { Features } from "./features"
 
-interface DataTableToolbarProps<TData> {
-  table: Table<TData>
+interface DataTableToolbarProps<TData extends RowData> {
+  table: ReactTable<Features, TData>
 }
 
-export function Filterbar<TData>({ table }: DataTableToolbarProps<TData>) {
-  const isFiltered = table.getState().columnFilters.length > 0
+export function Filterbar<TData extends RowData>({
+  table,
+}: DataTableToolbarProps<TData>) {
+  const isFiltered = table.state.columnFilters.length > 0
   const [searchTerm, setSearchTerm] = useState<string>("")
 
   const debouncedSetFilterValue = useDebouncedCallback((value) => {

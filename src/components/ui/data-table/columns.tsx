@@ -5,14 +5,15 @@ import { Checkbox } from "@/components/Checkbox"
 import { statuses } from "@/data/data"
 import { Usage } from "@/data/schema"
 import { formatters } from "@/lib/utils"
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table"
+import { createColumnHelper } from "@tanstack/react-table"
 import { DataTableColumnHeader } from "./DataTableColumnHeader"
 import { ConditionFilter } from "./DataTableFilter"
 import { DataTableRowActions } from "./DataTableRowActions"
+import { Features } from "./features"
 
-const columnHelper = createColumnHelper<Usage>()
+const columnHelper = createColumnHelper<Features, Usage>()
 
-export const columns = [
+export const columns = columnHelper.columns([
   columnHelper.display({
     id: "select",
     header: ({ table }) => (
@@ -129,9 +130,9 @@ export const columns = [
 
         return (
           <div className="flex gap-0.5">
-            <div className={`h-3.5 w-1 rounded-sm ${getBarClass(0)}`} />
-            <div className={`h-3.5 w-1 rounded-sm ${getBarClass(1)}`} />
-            <div className={`h-3.5 w-1 rounded-sm ${getBarClass(2)}`} />
+            <div className={`h-3.5 w-1 rounded-xs ${getBarClass(0)}`} />
+            <div className={`h-3.5 w-1 rounded-xs ${getBarClass(1)}`} />
+            <div className={`h-3.5 w-1 rounded-xs ${getBarClass(2)}`} />
           </div>
         )
       }
@@ -197,4 +198,4 @@ export const columns = [
     },
     cell: ({ row }) => <DataTableRowActions row={row} />,
   }),
-] as ColumnDef<Usage>[]
+])

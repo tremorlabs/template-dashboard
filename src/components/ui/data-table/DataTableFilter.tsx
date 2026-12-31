@@ -5,7 +5,7 @@ import {
   RiArrowDownSLine,
   RiCornerDownRightLine,
 } from "@remixicon/react"
-import { Column } from "@tanstack/react-table"
+import { CellData, Column, RowData } from "@tanstack/react-table"
 
 import { Button } from "@/components/Button"
 import { Checkbox } from "@/components/Checkbox"
@@ -27,6 +27,8 @@ import {
 import { cx, focusRing } from "@/lib/utils"
 import React from "react"
 
+import { Features } from "./features"
+
 export type ConditionFilter = {
   condition: string
   value: [number | string, number | string]
@@ -34,8 +36,8 @@ export type ConditionFilter = {
 
 type FilterType = "select" | "checkbox" | "number"
 
-interface DataTableFilterProps<TData, TValue> {
-  column: Column<TData, TValue> | undefined
+interface DataTableFilterProps<TData extends RowData, TValue extends CellData> {
+  column: Column<Features, TData, TValue> | undefined
   title?: string
   options?: {
     label: string
@@ -86,7 +88,10 @@ const ColumnFiltersLabel = ({
 
 type FilterValues = string | string[] | ConditionFilter | undefined
 
-export function DataTableFilter<TData, TValue>({
+export function DataTableFilter<
+  TData extends RowData,
+  TValue extends CellData,
+>({
   column,
   title,
   options,
@@ -280,7 +285,7 @@ export function DataTableFilter<TData, TValue>({
         <button
           type="button"
           className={cx(
-            "flex w-full items-center gap-x-1.5 whitespace-nowrap rounded-md border border-gray-300 px-2 py-1.5 font-medium text-gray-600 hover:bg-gray-50 sm:w-fit sm:text-xs dark:border-gray-700 dark:text-gray-400 hover:dark:bg-gray-900",
+            "flex w-full items-center gap-x-1.5 rounded-md border border-gray-300 px-2 py-1.5 font-medium whitespace-nowrap text-gray-600 hover:bg-gray-50 sm:w-fit sm:text-xs dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-900",
             selectedValues &&
               ((typeof selectedValues === "object" &&
                 "condition" in selectedValues &&
@@ -335,7 +340,7 @@ export function DataTableFilter<TData, TValue>({
       <PopoverContent
         align="start"
         sideOffset={7}
-        className="min-w-[calc(var(--radix-popover-trigger-width))] max-w-[calc(var(--radix-popover-trigger-width))] sm:min-w-56 sm:max-w-56"
+        className="max-w-[calc(var(--radix-popover-trigger-width))] min-w-[calc(var(--radix-popover-trigger-width))] sm:max-w-56 sm:min-w-56"
         onInteractOutside={() => {
           if (
             !columnFilters ||

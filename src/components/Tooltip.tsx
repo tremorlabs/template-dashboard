@@ -8,7 +8,8 @@ import React from "react"
 import { cx } from "@/lib/utils"
 
 interface TooltipProps
-  extends Omit<TooltipPrimitives.TooltipContentProps, "content" | "onClick">,
+  extends
+    Omit<TooltipPrimitives.TooltipContentProps, "content" | "onClick">,
     Pick<
       TooltipPrimitives.TooltipProps,
       "open" | "defaultOpen" | "onOpenChange" | "delayDuration"
@@ -61,7 +62,7 @@ const Tooltip = React.forwardRef<
               align="center"
               className={cx(
                 // base
-                "max-w-60 select-none rounded-md px-2.5 py-1.5 text-sm leading-5 shadow-md",
+                "max-w-60 rounded-md px-2.5 py-1.5 text-sm leading-5 shadow-md select-none",
                 // text color
                 "text-gray-50 dark:text-gray-900",
                 // background color
