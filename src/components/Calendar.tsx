@@ -9,7 +9,9 @@ import {
   RiArrowRightSLine,
 } from "@remixicon/react"
 import {
+  addDays,
   addYears,
+  differenceInCalendarDays,
   endOfMonth,
   format,
   isAfter,
@@ -17,6 +19,7 @@ import {
   isSameDay,
   startOfDay,
   startOfMonth,
+  subDays,
   type Locale,
 } from "date-fns"
 import * as React from "react"
@@ -137,6 +140,36 @@ const addToRange = (
     return isBefore(day, from) ? { from: day, to: from } : { from, to: day }
   }
   return { from: day, to: undefined }
+}
+
+// react-day-picker v8 enforced `min` and `max` by disabling the days that
+// would break them. v10 checks them inside its own range selection, which
+// `addToRange` replaces, so the days are disabled here as well.
+const getRangeLimitMatchers = (
+  range: DateRange | undefined,
+  min = 0,
+  max = 0,
+): Matcher[] => {
+  const { from, to } = range ?? {}
+  const anchor = from ?? to
+  if (!anchor) return []
+  const matchers: Matcher[] = []
+  if (min > 1) {
+    matchers.push(
+      from && to
+        ? { after: from, before: addDays(from, min - 1) }
+        : { after: subDays(anchor, min - 1), before: addDays(anchor, min - 1) },
+    )
+  }
+  if (max > 0) {
+    const offset =
+      from && to ? max - (differenceInCalendarDays(to, from) + 1) : max - 1
+    matchers.push(
+      { before: subDays(from ?? anchor, offset) },
+      { after: addDays(to ?? anchor, offset) },
+    )
+  }
+  return matchers
 }
 
 type CalendarContextValue = {
@@ -343,8 +376,12 @@ const Calendar = ({
   const toDate = to ? startOfDay(to) : undefined
 
   // In range mode, apply the v8 selection rule to the controlled value.
-  const { selected: selectedRange, onSelect: onSelectRange } =
-    props as RangeProps
+  const {
+    selected: selectedRange,
+    onSelect: onSelectRange,
+    min,
+    max,
+  } = props as RangeProps
   const rangeSelectProps: Pick<RangeProps, "onSelect"> =
     mode === "range" && onSelectRange
       ? {
@@ -366,6 +403,7 @@ const Calendar = ({
         : []),
     ...(fromDate ? [{ before: fromDate }] : []),
     ...(toDate ? [{ after: toDate }] : []),
+    ...(mode === "range" ? getRangeLimitMatchers(selectedRange, min, max) : []),
   ]
 
   return (
