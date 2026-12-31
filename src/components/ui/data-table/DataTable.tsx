@@ -17,23 +17,27 @@ import { DataTablePagination } from "./DataTablePagination"
 
 import {
   ColumnDef,
+  RowData,
+  RowSelectionState,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable,
 } from "@tanstack/react-table"
 
-interface DataTableProps<TData> {
-  columns: ColumnDef<TData>[]
+import { Features, features } from "./features"
+
+interface DataTableProps<TData extends RowData> {
+  columns: ColumnDef<Features, TData, any>[]
   data: TData[]
 }
 
-export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
+export function DataTable<TData extends RowData>({
+  columns,
+  data,
+}: DataTableProps<TData>) {
   const pageSize = 20
-  const [rowSelection, setRowSelection] = React.useState({})
-  const table = useReactTable({
+  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
+  const table = useTable({
+    features,
     data,
     columns,
     state: {
@@ -46,11 +50,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
       },
     },
     enableRowSelection: true,
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   })
 
   return (
@@ -69,7 +69,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
                     <TableHeaderCell
                       key={header.id}
                       className={cx(
-                        "whitespace-nowrap py-1 text-sm sm:text-xs",
+                        "py-1 text-sm whitespace-nowrap sm:text-xs",
                         header.column.columnDef.meta?.className,
                       )}
                     >
@@ -88,7 +88,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
                   <TableRow
                     key={row.id}
                     onClick={() => row.toggleSelected(!row.getIsSelected())}
-                    className="group select-none hover:bg-gray-50 hover:dark:bg-gray-900"
+                    className="group select-none hover:bg-gray-50 dark:hover:bg-gray-900"
                   >
                     {row.getVisibleCells().map((cell, index) => (
                       <TableCell
@@ -97,7 +97,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
                           row.getIsSelected()
                             ? "bg-gray-50 dark:bg-gray-900"
                             : "",
-                          "relative whitespace-nowrap py-1 text-gray-600 first:w-10 dark:text-gray-400",
+                          "relative py-1 whitespace-nowrap text-gray-600 first:w-10 dark:text-gray-400",
                           cell.column.columnDef.meta?.className,
                         )}
                       >

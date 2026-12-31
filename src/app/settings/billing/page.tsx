@@ -56,7 +56,7 @@ export default function Billing() {
   const [isSpendMgmtEnabled, setIsSpendMgmtEnabled] = React.useState(true)
   return (
     <>
-      <div className="rounded-lg bg-gray-50 p-6 ring-1 ring-inset ring-gray-200 dark:bg-gray-400/10 dark:ring-gray-800">
+      <div className="rounded-lg bg-gray-50 p-6 ring-1 ring-gray-200 ring-inset dark:bg-gray-400/10 dark:ring-gray-800">
         <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-50">
           This workspace is currently on free plan
         </h4>
@@ -110,7 +110,7 @@ export default function Billing() {
                         {item.percentageValue && (
                           <ProgressBar
                             value={item.percentageValue}
-                            className="mt-2 [&>*]:h-1.5"
+                            className="mt-2 *:h-1.5"
                           />
                         )}
                         <p className="mt-1 flex items-center justify-between text-xs text-gray-500">
@@ -131,7 +131,7 @@ export default function Billing() {
             </div>
           </div>
         </section>
-        <Divider />
+        <Divider className="my-10" />
         <section aria-labelledby="cost-spend-control">
           <form>
             <div className="grid grid-cols-1 gap-x-14 gap-y-8 md:grid-cols-3">
@@ -246,7 +246,7 @@ export default function Billing() {
             </div>
           </form>
         </section>
-        <Divider />
+        <Divider className="my-10" />
         <section aria-labelledby="add-ons">
           <form>
             <div className="grid grid-cols-1 gap-x-14 gap-y-8 md:grid-cols-3">
@@ -263,7 +263,7 @@ export default function Billing() {
               </div>
               <div className="space-y-6 md:col-span-2">
                 <Card className="overflow-hidden p-0">
-                  <div className="px-4 pb-6 pt-4">
+                  <div className="px-4 pt-4 pb-6">
                     <span className="text-sm text-gray-500">$25/month</span>
                     <h4 className="mt-4 text-sm font-semibold text-gray-900 dark:text-gray-50">
                       Advanced bot protection
@@ -292,7 +292,7 @@ export default function Billing() {
                   </div>
                 </Card>
                 <Card className="overflow-hidden p-0">
-                  <div className="px-4 pb-6 pt-4">
+                  <div className="px-4 pt-4 pb-6">
                     <span className="text-sm text-gray-500">$50/month</span>
                     <h4 className="mt-4 text-sm font-semibold text-gray-900 dark:text-gray-50">
                       Workspace insights

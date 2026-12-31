@@ -3,7 +3,7 @@
 import React from "react"
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/Popover"
-import { Column, Table } from "@tanstack/react-table"
+import { Column, ReactTable, RowData } from "@tanstack/react-table"
 
 import ReactDOM from "react-dom"
 import invariant from "tiny-invariant"
@@ -31,6 +31,8 @@ import { pointerOutsideOfPreview } from "@atlaskit/pragmatic-drag-and-drop/eleme
 import { setCustomNativeDragPreview } from "@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview"
 import { reorder } from "@atlaskit/pragmatic-drag-and-drop/reorder"
 import { RiDraggable, RiEqualizer2Line } from "@remixicon/react"
+
+import { Features } from "./features"
 
 type CleanupFn = () => void
 
@@ -105,7 +107,7 @@ function ListItem({
 }: {
   item: Item
   index: number
-  column: Column<any, unknown> | undefined
+  column: Pick<Column<Features, RowData>, "getIsVisible" | "toggleVisibility">
 }) {
   const { registerItem, instanceId } = useListContext()
 
@@ -267,11 +269,13 @@ type ListState = {
   } | null
 }
 
-interface DataTableViewOptionsProps<TData> {
-  table: Table<TData>
+interface DataTableViewOptionsProps<TData extends RowData> {
+  table: ReactTable<Features, TData>
 }
 
-function ViewOptions<TData>({ table }: DataTableViewOptionsProps<TData>) {
+function ViewOptions<TData extends RowData>({
+  table,
+}: DataTableViewOptionsProps<TData>) {
   const tableColumns: Item[] = table.getAllColumns().map((column) => ({
     id: column.id,
     label: column.columnDef.meta?.displayName as string,
@@ -421,11 +425,11 @@ function ViewOptions<TData>({ table }: DataTableViewOptionsProps<TData>) {
           <PopoverContent
             align="end"
             sideOffset={7}
-            className="z-50 w-fit space-y-2"
+            className="z-50 w-fit"
           >
             <Label className="font-medium">Display properties</Label>
             <ListContext.Provider value={contextValue}>
-              <div className="flex flex-col">
+              <div className="mt-2 flex flex-col">
                 {items.map((item, index) => {
                   const column = table.getColumn(item.id)
                   if (!column) return null

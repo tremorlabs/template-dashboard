@@ -125,7 +125,7 @@ export default function General() {
             </div>
           </form>
         </section>
-        <Divider />
+        <Divider className="my-10" />
         <section aria-labelledby="notification-settings">
           <form>
             <div className="grid grid-cols-1 gap-x-14 gap-y-8 md:grid-cols-3">
@@ -215,7 +215,7 @@ export default function General() {
             </div>
           </form>
         </section>
-        <Divider />
+        <Divider className="my-10" />
         <section aria-labelledby="danger-zone">
           <form>
             <div className="grid grid-cols-1 gap-x-14 gap-y-8 md:grid-cols-3">
@@ -275,7 +275,7 @@ export default function General() {
                     <Button
                       variant="secondary"
                       disabled
-                      className="whitespace-nowrap text-red-600 disabled:text-red-300 disabled:opacity-50 dark:text-red-500 disabled:dark:text-red-700"
+                      className="whitespace-nowrap text-red-600 disabled:text-red-300 disabled:opacity-50 dark:text-red-500 dark:disabled:text-red-700"
                     >
                       Delete workspace
                     </Button>
